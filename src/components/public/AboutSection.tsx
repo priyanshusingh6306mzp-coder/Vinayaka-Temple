@@ -3,6 +3,7 @@ import { Calendar, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { SectionDivider } from "./SectionDivider";
+import { ArchitectureDetailCards } from "./ArchitectureDetailCards";
 
 export function AboutSection() {
   return (
@@ -73,29 +74,11 @@ export function AboutSection() {
                 Prayer and Darshan
               </h3>
               <p className="text-base sm:text-lg leading-[1.7] text-temple-charcoal max-w-prose">
-                Situated inside the campus of JSS University, Noida, <strong>{SITE_CONFIG.name}</strong> features {SITE_CONFIG.architecture.style.toLowerCase()} and a {SITE_CONFIG.architecture.idol.toLowerCase()}, offering a calm and uncrowded atmosphere for prayer and meditation.
+                Situated inside the campus of JSS University, Noida, <strong>Sri Vinayak Temple</strong> features South Indian Chola architecture and a black stone Ganesha idol, offering a calm and uncrowded atmosphere for prayer and meditation.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-lg bg-white border border-stone-200 shadow-sm">
-                <span className="text-xs uppercase font-bold text-temple-goldText block mb-1">
-                  Architectural Style
-                </span>
-                <span className="text-sm font-medium text-temple-charcoal">
-                  South Indian Chola Architecture
-                </span>
-              </div>
-
-              <div className="p-4 rounded-lg bg-white border border-stone-200 shadow-sm">
-                <span className="text-xs uppercase font-bold text-temple-goldText block mb-1">
-                  Main Idol
-                </span>
-                <span className="text-sm font-medium text-temple-charcoal">
-                  Black Stone Ganesha Idol
-                </span>
-              </div>
-            </div>
+            <ArchitectureDetailCards />
 
           </div>
         </div>
