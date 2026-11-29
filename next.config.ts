@@ -14,7 +14,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/pooja-request",
-        destination: "/pooja",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/pooja",
+        destination: "/",
         permanent: true,
       },
     ];

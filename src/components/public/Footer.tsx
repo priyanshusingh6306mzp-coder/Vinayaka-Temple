@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { Phone, MapPin, Clock, Lock, ExternalLink, Calendar } from "lucide-react";
+import { Phone, MapPin, Clock, Lock, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
 import { templeDisplayPhone, templeTelHref, templeWhatsAppLink } from "@/lib/phone";
-import { Button } from "@/components/ui/button";
 import type { FormattedDarshanTimings } from "@/lib/darshan-timings";
 
 interface FooterProps {
@@ -57,11 +56,6 @@ export function Footer({ timings }: FooterProps) {
                   Temple Photo Gallery
                 </Link>
               </li>
-              <li>
-                <Link href="/pooja" className="temple-link-hover text-temple-charcoal hover:text-temple-kumkum transition-colors">
-                  Request a Pooja / Homam
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -92,17 +86,8 @@ export function Footer({ timings }: FooterProps) {
             </h2>
             <div className="space-y-3 text-sm">
               <p className="text-xs text-temple-warmGrey">
-                For Pooja inquiries, Sankalpa, and special darshan bookings:
+                For temple darshan, inquiries, and campus access:
               </p>
-
-              <div>
-                <Button asChild variant="default" size="sm" className="bg-temple-kumkum hover:bg-temple-kumkum/90 text-white text-xs font-medium shadow-sm h-11 px-4">
-                  <Link href="/pooja" className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Request a Pooja</span>
-                  </Link>
-                </Button>
-              </div>
 
               <div className="flex items-start gap-2.5 text-xs text-temple-charcoal leading-relaxed pt-1">
                 <MapPin className="w-3.5 h-3.5 text-temple-kumkum shrink-0 mt-0.5" aria-hidden="true" />

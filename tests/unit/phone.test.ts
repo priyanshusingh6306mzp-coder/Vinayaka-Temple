@@ -109,27 +109,24 @@ describe("Phone Number Centralization, Conditional UI & Validation", () => {
       expect(templeJsonLdPhone).toBeNull();
     });
 
-    it("renders Header without call buttons and with 'Request a Pooja'", () => {
+    it("renders Header without call buttons and without 'Request a Pooja'", () => {
       const html = renderToStaticMarkup(React.createElement(Header));
       expect(html).not.toContain("tel:");
       expect(html).not.toContain("Call:");
-      expect(html).toContain("Request a Pooja");
+      expect(html).not.toContain("Request a Pooja");
     });
 
-    it("renders StickyCallBar as a single full-width 'Request a Pooja' button", () => {
-      const html = renderToStaticMarkup(React.createElement(StickyCallBar));
-      expect(html).not.toContain("tel:");
-      expect(html).not.toContain("Call Priest");
-      expect(html).toContain("Request a Pooja");
-      expect(html).toContain("href=\"/pooja\"");
+    it("renders StickyCallBar as null when no phone is configured", () => {
+      const el = StickyCallBar();
+      expect(el).toBeNull();
     });
 
-    it("renders Footer with 'Contact' heading, address, and 'Request a Pooja' button without phone number", () => {
+    it("renders Footer with 'Contact' heading, address, and without phone number or 'Request a Pooja'", () => {
       const html = renderToStaticMarkup(React.createElement(Footer));
       expect(html).not.toContain("tel:");
       expect(html).not.toContain("Inquire via WhatsApp");
       expect(html).toContain("Contact");
-      expect(html).toContain("Request a Pooja");
+      expect(html).not.toContain("Request a Pooja");
       expect(html).toContain(SITE_CONFIG.location.fullAddress);
     });
 

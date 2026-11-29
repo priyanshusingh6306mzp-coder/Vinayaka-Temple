@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { Calendar, Clock, Phone, Sparkles, CalendarPlus, Share2 } from "lucide-react";
 import { Header } from "@/components/public/Header";
 import { Footer } from "@/components/public/Footer";
@@ -197,7 +196,7 @@ export default async function SchedulePage() {
               <div className="text-center py-16 px-4 space-y-4 max-w-md mx-auto">
                 <Calendar className="w-12 h-12 text-temple-goldText mx-auto" aria-hidden="true" />
                 <p className="text-base sm:text-lg font-medium text-temple-charcoal">
-                  Dates will be announced soon. You can send a request through the form and the temple will get back to you.
+                  Dates will be announced soon. Please check back for upcoming festival announcements.
                 </p>
                 {templeTelHref && templeDisplayPhone && (
                   <div>
@@ -217,14 +216,8 @@ export default async function SchedulePage() {
           {/* Devotee Assistance Note */}
           <div className="text-center pt-8 border-t border-[#16130F]/10 space-y-2">
             <p className="text-xs text-temple-warmGrey">
-              To sponsor an upcoming festival or book a special archana, please contact the temple priest.
+              Devotees may visit the temple during daily morning and evening darshan hours for prayers and offerings.
             </p>
-            <Link
-              href="/pooja"
-              className="inline-block text-xs font-semibold text-temple-kumkum hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-temple-charcoal rounded px-2 py-1"
-            >
-              Request a Pooja or Homam &rarr;
-            </Link>
           </div>
         </div>
       </main>

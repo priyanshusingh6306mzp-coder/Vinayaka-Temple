@@ -1,24 +1,6 @@
-import { Metadata } from "next";
-import { Header } from "@/components/public/Header";
-import { PoojaRequestForm } from "@/components/public/PoojaRequestForm";
-import { Footer } from "@/components/public/Footer";
-import { StickyCallBar } from "@/components/public/StickyCallBar";
-
-export const metadata: Metadata = {
-  title: "Request a Pooja | Shri Vinayaka Temple",
-  description:
-    "Submit a pooja request to Shri Vinayaka Temple inside JSS University campus, Sector 62, Noida.",
-};
+import { redirect } from "next/navigation";
 
 export default function PoojaPage() {
-  return (
-    <>
-      <Header />
-      <main className="flex-1 bg-temple-ivory text-temple-charcoal pt-4 sm:pt-8">
-        <PoojaRequestForm isStandalonePage={true} />
-      </main>
-      <Footer />
-      <StickyCallBar />
-    </>
-  );
+  redirect("/");
 }
+

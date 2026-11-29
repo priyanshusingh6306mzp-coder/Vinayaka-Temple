@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Phone, Menu, X, Calendar } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
 import { templeDisplayPhone, templeTelHref } from "@/lib/phone";
 import { Button } from "@/components/ui/button";
@@ -50,8 +50,8 @@ export function Header() {
         </nav>
 
         {/* Desktop Action Buttons */}
-        <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
-          {templeTelHref && templeDisplayPhone && (
+        {templeTelHref && templeDisplayPhone && (
+          <div className="hidden sm:flex items-center gap-2 xl:gap-3 shrink-0">
             <a
               href={templeTelHref}
               className="inline-flex items-center gap-1.5 xl:gap-2 text-xs xl:text-sm font-semibold text-temple-charcoal hover:text-temple-kumkum transition-colors h-11 px-2.5 xl:px-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 active:scale-[0.985] whitespace-nowrap"
@@ -60,15 +60,8 @@ export function Header() {
               <Phone className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-temple-kumkum shrink-0" />
               <span>{templeDisplayPhone}</span>
             </a>
-          )}
-
-          <Button asChild variant="default" size="default" className="bg-temple-kumkum hover:bg-temple-kumkum/90 text-white text-xs xl:text-sm font-medium shadow-sm h-11 px-3.5 xl:px-5 active:scale-[0.985] whitespace-nowrap shrink-0">
-            <Link href="/pooja">
-              <Calendar className="w-3.5 h-3.5 xl:w-4 xl:h-4 mr-1.5 shrink-0" />
-              Request a Pooja
-            </Link>
-          </Button>
-        </div>
+          </div>
+        )}
 
         {/* Mobile / Tablet Hamburger Toggle */}
         <div className="flex lg:hidden items-center gap-2">
@@ -101,8 +94,8 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="pt-2 border-t border-[#16130F]/10 space-y-2">
-            {templeTelHref && templeDisplayPhone && (
+          {templeTelHref && templeDisplayPhone && (
+            <div className="pt-2 border-t border-[#16130F]/10 space-y-2">
               <a
                 href={templeTelHref}
                 className="flex items-center gap-3 w-full h-12 px-3 rounded-lg bg-stone-100 font-medium text-sm text-temple-charcoal"
@@ -110,15 +103,8 @@ export function Header() {
                 <Phone className="w-4 h-4 text-temple-kumkum" />
                 <span>Call: {templeDisplayPhone}</span>
               </a>
-            )}
-
-            <Button asChild variant="default" className="w-full h-12 text-base bg-temple-kumkum hover:bg-temple-kumkum/90 text-white font-medium">
-              <Link href="/pooja" onClick={() => setMobileMenuOpen(false)}>
-                <Calendar className="w-4 h-4 mr-2" />
-                Request a Pooja
-              </Link>
-            </Button>
-          </div>
+            </div>
+          )}
         </div>
       )}
     </header>

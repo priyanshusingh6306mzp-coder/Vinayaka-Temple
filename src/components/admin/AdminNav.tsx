@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { Calendar, CalendarDays, Images, LogOut, KeyRound, Clock } from "lucide-react";
+import { CalendarDays, Images, LogOut, KeyRound, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface AdminNavProps {
   pendingCount?: number;
 }
 
-export function AdminNav({ pendingCount = 0 }: AdminNavProps) {
+export function AdminNav({}: AdminNavProps = {}) {
   const pathname = usePathname();
 
   return (
@@ -19,7 +19,7 @@ export function AdminNav({ pendingCount = 0 }: AdminNavProps) {
         {/* Brand / Title */}
         <div className="flex items-center gap-2 min-w-0">
           <Link
-            href="/admin/requests"
+            href="/admin/events"
             className="flex items-center gap-2 text-temple-charcoal hover:opacity-90 transition-opacity min-w-0"
           >
             <div className="w-8 h-8 rounded-full bg-temple-sandstone flex items-center justify-center text-temple-kumkum font-bold text-sm shrink-0">
@@ -38,31 +38,6 @@ export function AdminNav({ pendingCount = 0 }: AdminNavProps) {
 
         {/* Navigation Tabs */}
         <nav className="flex items-center gap-1 sm:gap-2 shrink-0">
-          <Button
-            asChild
-            variant={pathname.startsWith("/admin/requests") ? "default" : "ghost"}
-            size="sm"
-            className={
-              pathname.startsWith("/admin/requests")
-                ? "h-9 sm:h-10 px-2 sm:px-4 bg-temple-charcoal text-white hover:bg-temple-charcoalCard text-xs font-semibold"
-                : "h-9 sm:h-10 px-2 sm:px-4 text-xs font-semibold text-temple-charcoal hover:bg-temple-sandstone/40"
-            }
-          >
-            <Link
-              href="/admin/requests"
-              aria-label="Pooja Requests"
-              className="inline-flex items-center gap-1 sm:gap-1.5"
-            >
-              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-temple-goldText" aria-hidden="true" />
-              <span className="hidden xs:inline">Requests</span>
-              {pendingCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-temple-kumkum text-white">
-                  {pendingCount}
-                </span>
-              )}
-            </Link>
-          </Button>
-
           <Button
             asChild
             variant={pathname.startsWith("/admin/events") ? "default" : "ghost"}

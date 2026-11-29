@@ -21,10 +21,9 @@ export function AboutSection() {
               variant="default"
               className="bg-temple-kumkum hover:bg-temple-kumkum/90 text-white font-medium shadow-sm h-11 px-5"
             >
-              {/* Changed href from "#pooja-form" to "/pooja" */}
-              <a href="/pooja" className="flex items-center gap-2">
+              <a href="#timings" className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" aria-hidden="true" />
-                <span>Request a Pooja</span>
+                <span>Darshan Timings</span>
               </a>
             </Button>
             <Button

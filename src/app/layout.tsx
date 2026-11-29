@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     "Vinayaka Temple Noida",
     "Ganesh Temple Sector 62",
     "JSS University Temple",
-    "Pooja Booking Noida",
     "South Indian Chola Architecture Noida",
   ],
   openGraph: {

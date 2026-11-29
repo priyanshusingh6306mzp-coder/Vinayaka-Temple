@@ -99,7 +99,7 @@ export function TimingsAmenitiesSection({
             ) : (
               <div className="space-y-3 flex-1 flex flex-col justify-center py-2">
                 <p className="text-sm text-temple-charcoal font-medium">
-                  Dates will be announced soon. You can send a request through the form and the temple will get back to you.
+                  Dates will be announced soon. Please check back for upcoming festival announcements.
                 </p>
                 {templeTelHref && templeDisplayPhone && (
                   <p className="text-xs text-temple-warmGrey">
@@ -209,7 +209,7 @@ export function LocationMapSection() {
                       </>
                     ) : (
                       <>
-                        Please send a request through the form and the temple will contact you with campus entry instructions.
+                        Visitors may enter through the main campus gate of JSS University during daily morning and evening darshan hours.
                       </>
                     )}
                   </p>

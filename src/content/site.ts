@@ -105,11 +105,11 @@ export const SITE_CONFIG = {
     fullAddress:
       "Inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309",
     campusEntryInstructions:
-      "Please send a request through the form and the temple will contact you with campus entry instructions.",
+      "Visitors may enter through the main campus gate of JSS University during daily morning and evening darshan hours.",
   },
 
   contact: {
-    // The temple has chosen NOT to publish a phone number. All visitor contact happens through the pooja request form. To show a number later, set it here (10 digits): call buttons, WhatsApp buttons and the JSON-LD telephone then appear automatically.
+    // The temple has chosen NOT to publish a phone number. To show a number later, set it here (10 digits): call buttons and the JSON-LD telephone then appear automatically.
     phone: null as string | null,
     email: "priest@vinayaka.example.com",
   },

@@ -9,7 +9,6 @@ import HomePage from "@/app/page";
 import GalleryPage from "@/app/gallery/page";
 import GalleryOtherPage from "@/app/gallery/other/page";
 import SchedulePage from "@/app/schedule/page";
-import PoojaPage from "@/app/pooja/page";
 import NotFound from "@/app/not-found";
 import { JsonLd } from "@/components/public/JsonLd";
 import robots from "@/app/robots";
@@ -47,10 +46,11 @@ describe("Rendered-HTML Guard: Public Routes Phone Isolation", () => {
     ).toBeNull();
   }
 
-  it("ensures Homepage (/) renders cleanly with no phone numbers, no tel: links, and no wa.me numbers", async () => {
+  it("ensures Homepage (/) renders cleanly with no phone numbers, no tel: links, and no pooja requests", async () => {
     const html = renderToStaticMarkup(await HomePage());
     assertCleanPublicHtml(html, "/");
-    expect(html).toContain("Request a Pooja");
+    expect(html).not.toContain("Request a Pooja");
+    expect(html).not.toContain('href="/pooja"');
     expect(html).toContain("Contact");
   });
 
@@ -73,22 +73,23 @@ describe("Rendered-HTML Guard: Public Routes Phone Isolation", () => {
     }
   });
 
-  it("ensures Pooja page (/pooja) renders the calm sentence above the form and dropdown option", () => {
-    const html = renderToStaticMarkup(PoojaPage());
-    assertCleanPublicHtml(html, "/pooja");
+  it("ensures public pages contain no links to /pooja and no 'Request a Pooja' text", async () => {
+    const homeHtml = renderToStaticMarkup(await HomePage());
+    const galleryHtml = renderToStaticMarkup(await GalleryPage({ searchParams: Promise.resolve({}) }));
+    const galleryOtherHtml = renderToStaticMarkup(await GalleryOtherPage({ searchParams: Promise.resolve({}) }));
+    const scheduleHtml = renderToStaticMarkup(await SchedulePage());
+    const notFoundHtml = renderToStaticMarkup(NotFound());
 
-    // Must have calm sentence directly above form
-    expect(html).toContain(
-      "To reach the temple, send a request here. The temple will contact you on the mobile number you enter."
-    );
-
-    // Dropdown option must be 'Other / general enquiry'
-    expect(html).toContain("Other / general enquiry");
-    expect(html).not.toContain("Other / not sure, I will call");
-
-    // Devotee phone input must exist
-    expect(html).toContain('id="phone"');
-    expect(html).toContain('type="tel"');
+    for (const [pageName, html] of [
+      ["HomePage", homeHtml],
+      ["GalleryPage", galleryHtml],
+      ["GalleryOtherPage", galleryOtherHtml],
+      ["SchedulePage", scheduleHtml],
+      ["NotFound", notFoundHtml],
+    ]) {
+      expect(html, `${pageName} contained href="/pooja"`).not.toContain('href="/pooja"');
+      expect(html, `${pageName} contained "Request a Pooja"`).not.toContain("Request a Pooja");
+    }
   });
 
   it("ensures Not Found page (/not-found) renders cleanly without phone numbers", () => {
