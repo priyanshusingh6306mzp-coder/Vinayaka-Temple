@@ -66,7 +66,7 @@ export default async function HomePage() {
         <GallerySection initialPhotos={initialPhotos} />
         <LocationMapSection />
       </main>
-      <Footer timings={timings} />
+      <Footer />
       <StickyCallBar />
     </>
   );

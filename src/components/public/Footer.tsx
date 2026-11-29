@@ -1,15 +1,10 @@
 import Link from "next/link";
-import { Phone, MapPin, Clock, Lock, ExternalLink } from "lucide-react";
+import { Phone, MapPin, Lock, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
 import { templeDisplayPhone, templeTelHref, templeWhatsAppLink } from "@/lib/phone";
-import type { FormattedDarshanTimings } from "@/lib/darshan-timings";
 import { AboutDeveloperTrigger } from "@/components/public/AboutDeveloperTrigger";
 
-interface FooterProps {
-  timings?: FormattedDarshanTimings;
-}
-
-export function Footer({ timings }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-temple-ivory text-temple-charcoal border-t border-[#16130F]/10 pt-14 pb-24 sm:pb-16 px-4">
       <div className="max-w-5xl mx-auto space-y-12">
@@ -24,8 +19,8 @@ export function Footer({ timings }: FooterProps) {
           </p>
         </div>
 
-        {/* 3-Column Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        {/* 2-Column Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Column 1: Quick Links */}
           <div className="space-y-4">
             <h2 className="font-serif text-lg font-bold text-temple-charcoal tracking-wide border-b border-[#16130F]/10 pb-2">
@@ -60,27 +55,7 @@ export function Footer({ timings }: FooterProps) {
             </ul>
           </div>
 
-          {/* Column 2: Visit Us */}
-          <div className="space-y-4">
-            <h2 className="font-serif text-lg font-bold text-temple-charcoal tracking-wide border-b border-[#16130F]/10 pb-2">
-              Visit Us
-            </h2>
-            <div className="space-y-3 text-sm text-temple-charcoal leading-relaxed">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-temple-kumkum shrink-0 mt-1" aria-hidden="true" />
-                <span>{SITE_CONFIG.location.fullAddress}</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-temple-kumkum shrink-0 mt-1" aria-hidden="true" />
-                <span>
-                  Morning: {timings ? timings.morning.formatted : SITE_CONFIG.darshanSessions.morning.time}<br />
-                  Evening: {timings ? timings.evening.formatted : SITE_CONFIG.darshanSessions.evening.time} (Daily)
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 3: Contact */}
+          {/* Column 2: Contact */}
           <div className="space-y-4">
             <h2 className="font-serif text-lg font-bold text-temple-charcoal tracking-wide border-b border-[#16130F]/10 pb-2">
               Contact
