@@ -49,7 +49,7 @@ export function LiveDarshanTimingsCard({ timings }: LiveDarshanTimingsCardProps)
       inlineStatusText = "Open Now";
     } else {
       // Shorten label like "Opens at 5:30 PM" -> "Opens 5:30 PM"
-      const cleanTime = status.label.replace(/^Opens at\s+/i, "Opens ").replace(/^Opens tomorrow at\s+/i, "Tomorrow ");
+      const cleanTime = status.label.replace(/^Opens at\s+/i, "Opens ").replace(/^Opens tomorrow at\s+/i, "Opens Tomorrow ");
       inlineStatusText = `Closed · ${cleanTime}`;
     }
   }
