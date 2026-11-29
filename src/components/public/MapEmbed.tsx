@@ -14,12 +14,12 @@ export function MapEmbed() {
         href={mapsLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open Sri Vinayak Temple on Google Maps (opens in a new tab)"
+        aria-label="Open Sri Vinayaka Temple on Google Maps (opens in a new tab)"
         className="group block relative w-full rounded-xl overflow-hidden border border-stone-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-temple-charcoal"
       >
         <Image
           src="/images/map-static.webp"
-          alt="Map of the area around Sri Vinayak Temple inside the JSS University campus, Sector 62, Noida"
+          alt="Map of the area around Sri Vinayaka Temple inside the JSS University campus, Sector 62, Noida"
           width={1400}
           height={935}
           loading="lazy"

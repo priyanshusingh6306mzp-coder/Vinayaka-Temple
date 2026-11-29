@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   keywords: [
-    "Sri Vinayak Temple Noida",
+    "Sri Vinayaka Temple Noida",
     "Ganesh Temple Sector 62",
     "JSS University Temple",
     "South Indian Chola Architecture Noida",

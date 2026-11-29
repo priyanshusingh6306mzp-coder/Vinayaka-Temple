@@ -34,7 +34,7 @@ export class NodemailerService implements IMailerService {
       });
 
       const info = await transporter.sendMail({
-        from: `"${process.env.SMTP_FROM_NAME || "Sri Vinayak Temple"}" <${user}>`,
+        from: `"${process.env.SMTP_FROM_NAME || "Sri Vinayaka Temple"}" <${user}>`,
         to: payload.to,
         subject: payload.subject,
         text: payload.text,

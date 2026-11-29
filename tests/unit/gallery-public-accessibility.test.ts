@@ -47,7 +47,7 @@ describe("Public Gallery & Accessibility Checks", () => {
     expect(markup).not.toContain('alt="raw_image_file.jpg"');
 
     // photo-3 has no caption or eventTitle, and title is a filename -> fallback should be used
-    expect(markup).toContain('alt="Photograph from Sri Vinayak Temple"');
+    expect(markup).toContain('alt="Photograph from Sri Vinayaka Temple"');
     expect(markup).not.toContain('alt="IMG_20261101_102030.JPG"');
   });
 

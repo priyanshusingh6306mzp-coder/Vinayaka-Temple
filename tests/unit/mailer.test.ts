@@ -46,11 +46,11 @@ describe("Mailer Service & Nodemailer Transport Suite", () => {
     };
 
     const info = await testTransporter.sendMail({
-      from: '"Sri Vinayak Temple" <notifications@vinayaka.example.com>',
+      from: '"Sri Vinayaka Temple" <notifications@vinayaka.example.com>',
       to: "priest@vinayaka.example.com",
       subject: `New Pooja Request: ${devotee.poojaType} - ${devotee.name}`,
       text: `Namaste,\n\nA new pooja request has been received on the website.\n\nDevotee: ${devotee.name}\nPhone: ${devotee.phone}\nDate: ${devotee.dateRequested}\nPooja: ${devotee.poojaType}\nNotes: ${devotee.notes}`,
-      html: `<div><h2>ॐ Sri Vinayak Temple</h2><p><strong>New Pooja Request Received</strong></p><p>Devotee: ${devotee.name}</p></div>`,
+      html: `<div><h2>ॐ Sri Vinayaka Temple</h2><p><strong>New Pooja Request Received</strong></p><p>Devotee: ${devotee.name}</p></div>`,
     });
 
     expect(info.messageId).toBeDefined();
@@ -62,6 +62,6 @@ describe("Mailer Service & Nodemailer Transport Suite", () => {
     expect(parsed.to[0].address).toBe("priest@vinayaka.example.com");
     expect(parsed.subject).toContain("Ganapathi Homam / Sankalpa");
     expect(parsed.text).toContain(devotee.phone);
-    expect(parsed.html).toContain("ॐ Sri Vinayak Temple");
+    expect(parsed.html).toContain("ॐ Sri Vinayaka Temple");
   });
 });

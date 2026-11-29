@@ -172,9 +172,9 @@ describe("Phone Number Centralization, Conditional UI & Validation", () => {
     });
 
     it("creates generic WhatsApp share URL without telephone number", () => {
-      const shareUrl = getWhatsAppShareUrl("Festival Announcement at Sri Vinayak Temple");
+      const shareUrl = getWhatsAppShareUrl("Festival Announcement at Sri Vinayaka Temple");
       expect(shareUrl).toBe(
-        "https://wa.me/?text=Festival%20Announcement%20at%20Sri%20Vinayak%20Temple"
+        "https://wa.me/?text=Festival%20Announcement%20at%20Sri%20Vinayaka%20Temple"
       );
       expect(shareUrl).not.toMatch(/wa\.me\/\d+/);
     });

@@ -10,7 +10,7 @@ export interface DeveloperInfo {
 export const DEVELOPER_INFO: DeveloperInfo = {
   name: "Priyanshu Singh",
   role: "B.Tech CSE Student, JSSATEN Noida · AI Engineer & Developer",
-  bio: "Designed and built this website to provide devotees and visitors with a fast, minimal, mobile-first guide to Sri Vinayak Temple's daily darshan timings and schedule.",
+  bio: "Designed and built this website to provide devotees and visitors with a fast, minimal, mobile-first guide to Sri Vinayaka Temple's daily darshan timings and schedule.",
   initials: "PS",
   imageSrc: "/developer.jpg",
   links: [

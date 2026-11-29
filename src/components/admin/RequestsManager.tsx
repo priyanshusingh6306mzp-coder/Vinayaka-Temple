@@ -132,7 +132,7 @@ export function RequestsManager({
   const getWhatsAppLink = (phone: string, devoteeName: string, poojaType: string) => {
     let clean = getCleanPhone(phone);
     if (clean.length === 10) clean = `91${clean}`;
-    const msg = `Namaste ${devoteeName} ji, with regards to your pooja request for "${poojaType}" at Sri Vinayak Temple, Noida:`;
+    const msg = `Namaste ${devoteeName} ji, with regards to your pooja request for "${poojaType}" at Sri Vinayaka Temple, Noida:`;
     return getDevoteeWhatsAppLink(clean, msg);
   };
 

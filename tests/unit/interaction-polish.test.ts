@@ -37,11 +37,11 @@ describe("Part 4: Interaction Polish Suite", () => {
       const displayTime = "6:30 PM";
       const siteUrl = "https://vinayaka-temple.vercel.app";
 
-      const text = `${title} at Sri Vinayak Temple, ${displayDate} at ${displayTime}. ${siteUrl}/schedule`;
+      const text = `${title} at Sri Vinayaka Temple, ${displayDate} at ${displayTime}. ${siteUrl}/schedule`;
       const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
 
       expect(url).toContain("https://wa.me/?text=");
-      expect(decodeURIComponent(url)).toContain("Maha Sankashti Chaturthi & Pooja at Sri Vinayak Temple");
+      expect(decodeURIComponent(url)).toContain("Maha Sankashti Chaturthi & Pooja at Sri Vinayaka Temple");
       expect(decodeURIComponent(url)).toContain("Sat, 14 Nov 2026 at 6:30 PM");
       expect(decodeURIComponent(url)).toContain("https://vinayaka-temple.vercel.app/schedule");
       // Special characters like & are safely percent-encoded in the query string

@@ -34,7 +34,7 @@ export function Footer({ timings }: FooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/#about" className="temple-link-hover text-temple-charcoal hover:text-temple-kumkum transition-colors">
-                  About Sri Vinayak Temple
+                  About Sri Vinayaka Temple
                 </Link>
               </li>
               <li>

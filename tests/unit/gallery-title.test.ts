@@ -51,7 +51,7 @@ describe("Gallery Filename-Like Detection & Clean Public Presentation", () => {
     });
 
     it("allows legitimate human titles and event names", () => {
-      expect(isFilenameLike("Sri Vinayak Temple")).toBe(false);
+      expect(isFilenameLike("Sri Vinayaka Temple")).toBe(false);
       expect(isFilenameLike("Ganesh Chaturthi Utsavam")).toBe(false);
       expect(isFilenameLike("Evening Maha Aarti")).toBe(false);
       expect(isFilenameLike("Deepotsav Celebration")).toBe(false);

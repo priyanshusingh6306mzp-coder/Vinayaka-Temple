@@ -137,7 +137,7 @@ export async function submitPoojaRequest(
         text: `Namaste,\n\nA new pooja request has been received on the website.\n\nDevotee: ${cleanName}\nPhone: ${phone}\nDate: ${dateRequested}\nPooja: ${poojaType}\nNotes: ${cleanNotes || "None"}\n\nPlease review it in the Temple Admin Portal.`,
         html: `
           <div style="font-family: sans-serif; line-height: 1.5; color: #16130f;">
-            <h2 style="color: #9b2d20; margin-bottom: 8px;">ॐ Sri Vinayak Temple</h2>
+            <h2 style="color: #9b2d20; margin-bottom: 8px;">ॐ Sri Vinayaka Temple</h2>
             <p><strong>New Pooja Request Received</strong></p>
             <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
               <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Devotee Name:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${cleanName}</td></tr>
@@ -148,7 +148,7 @@ export async function submitPoojaRequest(
               <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Notes / Sankalpa:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${cleanNotes || "None"}</td></tr>
             </table>
             <p style="margin-top: 20px; font-size: 13px; color: #635e59;">
-              This notification was generated automatically by the Sri Vinayak Temple website.
+              This notification was generated automatically by the Sri Vinayaka Temple website.
             </p>
           </div>
         `,

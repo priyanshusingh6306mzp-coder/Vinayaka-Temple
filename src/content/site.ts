@@ -1,5 +1,5 @@
 /**
- * Single Source of Truth for Sri Vinayak Temple Facts & Metadata
+ * Single Source of Truth for Sri Vinayaka Temple Facts & Metadata
  *
  * All public information, contact details, timings, and content
  * are maintained here. Public pages strictly render confirmed facts provided by the client.
@@ -81,16 +81,16 @@ const poojaOfferingsPendingPriestConfirmation: PoojaTypeOption[] = [
 ];
 
 export const HERO_IMAGE_ALT =
-  "Black stone idol of Lord Ganesha at Sri Vinayak Temple";
+  "Black stone idol of Lord Ganesha at Sri Vinayaka Temple";
 
 export const SITE_CONFIG = {
-  name: "Sri Vinayak Temple",
+  name: "Sri Vinayaka Temple",
   nameHindi: "श्री विनायक मंदिर",
   tagline: "A Sacred Haven of Peace, Devotion, and Soul",
   taglineHindi: "शांति, भक्ति और ध्यान का पावन धाम",
   heroImageAlt: HERO_IMAGE_ALT,
   description:
-    "Sri Vinayak Temple is situated inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201301. Built with South Indian Chola architecture, it features a black stone Ganesha idol and offers a calm, clean, and uncrowded atmosphere for prayer and meditation.",
+    "Sri Vinayaka Temple is situated inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201301. Built with South Indian Chola architecture, it features a black stone Ganesha idol and offers a calm, clean, and uncrowded atmosphere for prayer and meditation.",
 
   location: {
     campus: "JSS University",
@@ -168,7 +168,7 @@ export const SITE_CONFIG = {
   unconfirmed: {
     poojaListPendingConfirmation: true,
     campusGateNotes:
-      "Devotees enter through Main Gate 1. Inform campus security at the entrance that you are visiting the Sri Vinayak Temple for Darshan. Visitor ID may be requested.",
+      "Devotees enter through Main Gate 1. Inform campus security at the entrance that you are visiting the Sri Vinayaka Temple for Darshan. Visitor ID may be requested.",
     busRoute: "Fortis Hospital / Sector 62 intersection stop",
     distanceFromMetro: "Approx. 1.2 km (5 minutes by e-rickshaw or auto)",
     metroLine: "Blue Line",

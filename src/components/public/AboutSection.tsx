@@ -47,7 +47,7 @@ export function AboutSection() {
             Temple Architecture
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-temple-charcoal">
-            About Sri Vinayak Temple
+            About Sri Vinayaka Temple
           </h2>
           <SectionDivider />
           <p className="font-devanagari text-base text-temple-kumkum font-medium">
@@ -60,7 +60,7 @@ export function AboutSection() {
           <div className="lg:col-span-5 relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-[#B8893B]/25 bg-white/70">
             <Image
               src="/images/ganesha.jpg"
-              alt="Black stone Ganesha idol at Sri Vinayak Temple Noida"
+              alt="Black stone Ganesha idol at Sri Vinayaka Temple Noida"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-contain p-2"
@@ -74,7 +74,7 @@ export function AboutSection() {
                 Prayer and Darshan
               </h3>
               <p className="text-base sm:text-lg leading-[1.7] text-temple-charcoal max-w-prose">
-                Situated inside the campus of JSS University, Noida, <strong>Sri Vinayak Temple</strong> features South Indian Chola architecture and a black stone Ganesha idol, offering a calm and uncrowded atmosphere for prayer and meditation.
+                Situated inside the campus of JSS University, Noida, <strong>Sri Vinayaka Temple</strong> features South Indian Chola architecture and a black stone Ganesha idol, offering a calm and uncrowded atmosphere for prayer and meditation.
               </p>
             </div>
 
