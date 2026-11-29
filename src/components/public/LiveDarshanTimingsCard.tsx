@@ -97,8 +97,8 @@ export function LiveDarshanTimingsCard({ timings }: LiveDarshanTimingsCardProps)
         <div
           className={`p-2.5 rounded-lg border transition-all ${
             isMorningActive
-              ? "border-temple-goldText/60 bg-amber-50/40"
-              : "border-stone-100 bg-stone-50/60"
+              ? "border-[#8C2323]/40 bg-amber-50/50 shadow-xs"
+              : "border-stone-200 bg-stone-50/60"
           }`}
         >
           <div className="flex items-center justify-between">
@@ -116,8 +116,8 @@ export function LiveDarshanTimingsCard({ timings }: LiveDarshanTimingsCardProps)
         <div
           className={`p-2.5 rounded-lg border transition-all ${
             isEveningActive
-              ? "border-temple-goldText/60 bg-amber-50/40"
-              : "border-stone-100 bg-stone-50/60"
+              ? "border-[#8C2323]/40 bg-amber-50/50 shadow-xs"
+              : "border-stone-200 bg-stone-50/60"
           }`}
         >
           <div className="flex items-center justify-between">

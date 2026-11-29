@@ -16,24 +16,24 @@ export function AboutSection() {
             <MapPin className="w-4 h-4 text-temple-kumkum shrink-0" aria-hidden="true" />
             <span>Inside the JSS University campus, Sector 62, Noida</span>
           </div>
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto justify-center">
+          <div className="flex flex-row items-center justify-center gap-2.5 w-full md:w-auto">
             <Button
               asChild
               variant="default"
-              className="bg-temple-kumkum hover:bg-temple-kumkum/90 text-white font-medium shadow-sm h-11 px-5"
+              className="bg-temple-kumkum hover:bg-temple-kumkum/90 text-white font-medium shadow-sm h-auto px-3.5 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm whitespace-nowrap"
             >
-              <a href="#timings" className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" aria-hidden="true" />
+              <a href="#timings" className="flex items-center gap-1.5 sm:gap-2">
+                <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 <span>Darshan Timings</span>
               </a>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="border border-temple-charcoal hover:bg-stone-200/50 text-temple-charcoal font-medium h-11 px-5"
+              className="border border-temple-charcoal hover:bg-stone-200/50 text-temple-charcoal font-medium h-auto px-3.5 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm whitespace-nowrap"
             >
-              <a href="#location" className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-stone-600" aria-hidden="true" />
+              <a href="#location" className="flex items-center gap-1.5 sm:gap-2">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-600" aria-hidden="true" />
                 <span>Plan Your Visit</span>
               </a>
             </Button>

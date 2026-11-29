@@ -1,7 +1,6 @@
-import { MapPin, Navigation, Calendar, Phone, ArrowRight, Sparkles } from "lucide-react";
+import { MapPin, Navigation, Calendar, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/content/site";
-import { templeDisplayPhone, templeTelHref } from "@/lib/phone";
 import { MapEmbed } from "@/components/public/MapEmbed";
 import { SectionDivider } from "./SectionDivider";
 import { formatDisplayDate, formatDisplayTime } from "@/lib/date-utils";
@@ -163,7 +162,7 @@ export function LocationMapSection() {
               </div>
 
               {/* 3. Added "mt-auto" to push this block perfectly to the bottom of the card */}
-              <div className="mt-auto pt-6 space-y-6">
+              <div className="mt-auto pt-6">
                 <div className="pt-4 border-t border-stone-100 space-y-3">
                   <div className="flex items-center gap-2 text-temple-goldText font-semibold text-sm">
                     <Navigation className="w-4 h-4 text-temple-kumkum" />
@@ -171,30 +170,6 @@ export function LocationMapSection() {
                   </div>
                   <p className="text-xs text-temple-charcoal">
                     <strong>Nearest Station:</strong> {SITE_CONFIG.transit.nearestMetro}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-lg bg-stone-50 border border-stone-200 space-y-1.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-temple-kumkum block">
-                    Campus Entry Instructions
-                  </span>
-                  <p className="text-xs text-temple-charcoal leading-relaxed">
-                    {templeTelHref && templeDisplayPhone ? (
-                      <>
-                        Please call the temple for campus entry instructions:{" "}
-                        <a
-                          href={templeTelHref}
-                          className="font-bold text-temple-kumkum hover:underline inline-flex items-center gap-1"
-                        >
-                          <Phone className="w-3 h-3 inline-block" />
-                          <span>{templeDisplayPhone}</span>
-                        </a>
-                      </>
-                    ) : (
-                      <>
-                        Visitors may enter through the main campus gate of JSS University during daily morning and evening darshan hours.
-                      </>
-                    )}
                   </p>
                 </div>
               </div>

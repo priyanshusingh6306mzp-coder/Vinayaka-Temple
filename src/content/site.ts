@@ -90,7 +90,7 @@ export const SITE_CONFIG = {
   taglineHindi: "शांति, भक्ति और ध्यान का पावन धाम",
   heroImageAlt: HERO_IMAGE_ALT,
   description:
-    "Sri Vinayak Temple is situated inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309. Built with South Indian Chola architecture, it features a black stone Ganesha idol and offers a calm, clean, and uncrowded atmosphere for prayer and meditation.",
+    "Sri Vinayak Temple is situated inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201301. Built with South Indian Chola architecture, it features a black stone Ganesha idol and offers a calm, clean, and uncrowded atmosphere for prayer and meditation.",
 
   location: {
     campus: "JSS University",
@@ -99,11 +99,11 @@ export const SITE_CONFIG = {
     sector: "Sector 62",
     city: "Noida",
     state: "Uttar Pradesh",
-    pincode: "201309",
+    pincode: "201301",
     streetAddress:
-      "Inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309",
+      "Inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201301",
     fullAddress:
-      "Inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309",
+      "Inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201301",
     campusEntryInstructions:
       "Visitors may enter through the main campus gate of JSS University during daily morning and evening darshan hours.",
   },
