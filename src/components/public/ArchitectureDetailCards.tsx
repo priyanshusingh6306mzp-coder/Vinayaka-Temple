@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { ChevronRight, X } from "lucide-react";
+import React, { useState, useRef, useCallback } from "react";
+import { ChevronRight } from "lucide-react";
+import { Modal } from "@/components/Modal";
 
 export interface DetailContent {
   id: "architecture" | "idol";
@@ -54,72 +55,14 @@ export const ARCHITECTURE_DETAILS: Record<"architecture" | "idol", DetailContent
 export function ArchitectureDetailCards() {
   const [activeItem, setActiveItem] = useState<DetailContent | null>(null);
   const cardTriggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const modalRef = useRef<HTMLDivElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const openModal = (item: DetailContent) => {
     setActiveItem(item);
   };
 
   const closeModal = useCallback(() => {
-    const closedId = activeItem?.id;
     setActiveItem(null);
-    if (closedId && cardTriggerRefs.current[closedId]) {
-      cardTriggerRefs.current[closedId]?.focus();
-    }
-  }, [activeItem]);
-
-  // Focus trapping & escape key handling & scroll locking
-  useEffect(() => {
-    if (!activeItem) return;
-
-    // Lock body scroll
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    // Focus close button or modal container on open
-    const focusTimer = setTimeout(() => {
-      closeButtonRef.current?.focus();
-    }, 50);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeModal();
-        return;
-      }
-
-      if (e.key === "Tab" && modalRef.current) {
-        const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusableElements.length === 0) return;
-
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      clearTimeout(focusTimer);
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeItem, closeModal]);
+  }, []);
 
   return (
     <>
@@ -156,61 +99,32 @@ export function ArchitectureDetailCards() {
       </div>
 
       {/* Detail Modal / Bottom Sheet */}
-      {activeItem && (
-        <div
-          role="presentation"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs transition-opacity duration-200"
-          onClick={closeModal}
-        >
-          <div
-            ref={modalRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="detail-modal-title"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-md bg-[#FAF7F2] rounded-t-2xl sm:rounded-xl border border-stone-200/80 shadow-2xl overflow-hidden max-h-[85vh] sm:max-h-[90vh] flex flex-col transition-all duration-200 animate-in fade-in-0 slide-in-from-bottom-6 sm:slide-in-from-bottom-2 motion-reduce:animate-none"
-          >
-            {/* Header */}
-            <div className="p-5 pb-3 sm:p-6 sm:pb-4 flex items-start justify-between gap-3 border-b border-stone-200/60 bg-white/80">
-              <div className="min-w-0">
-                <h3
-                  id="detail-modal-title"
-                  className="font-serif text-xl sm:text-2xl font-bold text-[#8C2323] leading-tight"
-                >
-                  {activeItem.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-temple-warmGrey mt-1 font-sans">
-                  {activeItem.subtitle}
-                </p>
-              </div>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={closeModal}
-                aria-label="Close dialog"
-                className="p-2 -mr-2 -mt-2 rounded-lg text-temple-warmGrey hover:text-temple-charcoal hover:bg-stone-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C2323]"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Scrollable Body */}
-            <div className="p-5 sm:p-6 overflow-y-auto space-y-4 font-sans text-temple-charcoal text-sm leading-relaxed pb-safe">
-              <ul className="space-y-3.5">
-                {activeItem.points.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#8C2323] shrink-0 mt-2"
-                      aria-hidden="true"
-                    />
-                    <span className="flex-1">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <Modal
+        isOpen={!!activeItem}
+        onClose={closeModal}
+        titleId="detail-modal-title"
+        title={activeItem?.title}
+        subtitle={activeItem?.subtitle}
+        variant="bottom-sheet"
+        maxWidthClass="sm:max-w-md"
+        triggerRef={activeItem ? { current: cardTriggerRefs.current[activeItem.id] } : undefined}
+      >
+        {activeItem && (
+          <div className="p-5 sm:p-6 overflow-y-auto space-y-4 font-sans text-temple-charcoal text-sm leading-relaxed pb-safe">
+            <ul className="space-y-3.5">
+              {activeItem.points.map((point, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-[#8C2323] shrink-0 mt-2"
+                    aria-hidden="true"
+                  />
+                  <span className="flex-1">{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      )}
+        )}
+      </Modal>
     </>
   );
 }

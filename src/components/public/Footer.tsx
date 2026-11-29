@@ -3,6 +3,7 @@ import { Phone, MapPin, Clock, Lock, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
 import { templeDisplayPhone, templeTelHref, templeWhatsAppLink } from "@/lib/phone";
 import type { FormattedDarshanTimings } from "@/lib/darshan-timings";
+import { AboutDeveloperTrigger } from "@/components/public/AboutDeveloperTrigger";
 
 interface FooterProps {
   timings?: FormattedDarshanTimings;
@@ -120,14 +121,19 @@ export function Footer({ timings }: FooterProps) {
                 </div>
               )}
 
-              <div className="pt-3 border-t border-[#16130F]/10">
-                <Link
-                  href="/admin/login"
-                  className="inline-flex items-center gap-1.5 text-xs text-temple-warmGrey hover:text-temple-charcoal transition-colors"
-                >
-                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Priest / Admin Portal</span>
-                </Link>
+              <div className="pt-3 border-t border-[#16130F]/10 flex flex-col gap-1">
+                <div>
+                  <Link
+                    href="/admin/login"
+                    className="inline-flex items-center gap-1.5 text-xs text-temple-warmGrey hover:text-temple-charcoal transition-colors min-h-[44px]"
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Priest / Admin Portal</span>
+                  </Link>
+                </div>
+                <div>
+                  <AboutDeveloperTrigger />
+                </div>
               </div>
             </div>
           </div>
@@ -135,7 +141,7 @@ export function Footer({ timings }: FooterProps) {
 
         {/* Bottom Rights Strip */}
         <div className="pt-8 border-t border-[#16130F]/10 flex flex-col sm:flex-row items-center justify-between text-xs text-temple-warmGrey gap-4">
-          <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. Dedicated to Shri Maha Ganapati.</p>
+          <p className="text-center sm:text-left">© {new Date().getFullYear()} {SITE_CONFIG.name}. Dedicated to Shri Maha Ganapati.</p>
           <p className="text-center sm:text-right">
             Community Initiative • Hosted on Vercel
           </p>
