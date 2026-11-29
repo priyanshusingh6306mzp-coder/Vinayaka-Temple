@@ -6,7 +6,7 @@ import { EventsManager, SerializedEvent } from "@/components/admin/EventsManager
 import { getKolkataDateString } from "@/lib/date-utils";
 
 export const metadata = {
-  title: "Events Manager | Shri Vinayaka Temple",
+  title: "Events Manager | Sri Vinayak Temple",
 };
 
 export default async function AdminEventsPage() {

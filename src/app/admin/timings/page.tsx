@@ -6,7 +6,7 @@ import { TimingsManager } from "@/components/admin/TimingsManager";
 import { getDarshanTimings } from "@/lib/darshan-timings";
 
 export const metadata = {
-  title: "Darshan Timings | Shri Vinayaka Temple Admin",
+  title: "Darshan Timings | Sri Vinayak Temple Admin",
 };
 
 export default async function AdminTimingsPage() {

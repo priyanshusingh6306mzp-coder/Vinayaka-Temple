@@ -6,7 +6,7 @@ import { GalleryManager, SerializedGalleryImage, SimpleEvent } from "@/component
 import { getKolkataDateString } from "@/lib/date-utils";
 
 export const metadata = {
-  title: "Gallery Manager | Shri Vinayaka Temple",
+  title: "Gallery Manager | Sri Vinayak Temple",
 };
 
 export default async function AdminGalleryPage({

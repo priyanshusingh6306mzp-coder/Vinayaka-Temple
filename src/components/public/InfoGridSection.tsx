@@ -31,99 +31,82 @@ export function TimingsAmenitiesSection({
     : "";
 
   return (
-    <section id="timings" className="pt-14 sm:pt-20 md:pt-24 pb-8 bg-temple-ivory text-temple-charcoal">
-      <div className="max-w-5xl mx-auto px-4 space-y-10 sm:space-y-12">
+    <section id="timings" className="py-6 sm:py-10 bg-temple-ivory text-temple-charcoal">
+      <div className="max-w-5xl mx-auto px-4 space-y-6 sm:space-y-8">
         
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <p className="text-xs uppercase font-semibold tracking-widest text-temple-goldText block">
-            Plan Your Darshan
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-temple-charcoal">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-temple-charcoal">
             Timings &amp; Schedule
           </h2>
-          <SectionDivider />
-          <p className="font-devanagari text-base text-temple-kumkum font-medium">
-            दर्शन समय एवं आगामी कार्यक्रम
-          </p>
+          <div className="hidden sm:block mt-2">
+            <SectionDivider />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
           {/* Card 1: Daily Darshan Timings (Client Live Status Card) */}
           <LiveDarshanTimingsCard timings={timings} />
 
           {/* Card 2: Upcoming Events & Schedule (Interactive Card with Stretched Link) */}
-          <article className="group relative rounded-xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm space-y-6 flex flex-col transition-all hover:shadow-md hover:border-temple-goldText/60 hover:-translate-y-0.5 focus-within:ring-2 focus-within:ring-temple-charcoal active:scale-[0.985] motion-reduce:transform-none motion-reduce:transition-none cursor-pointer">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center text-temple-kumkum">
-                  <Calendar className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-temple-charcoal group-hover:text-temple-kumkum transition-colors">
-                    Upcoming Events &amp; Schedule
+          <article className="group relative rounded-xl border border-stone-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between transition-all hover:shadow-md hover:border-temple-goldText/60 focus-within:ring-2 focus-within:ring-temple-charcoal active:scale-[0.985] motion-reduce:transform-none motion-reduce:transition-none cursor-pointer">
+            <div>
+              {/* Header Row: Title + Full schedule link */}
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-stone-100 flex items-center justify-center text-temple-kumkum shrink-0">
+                    <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-temple-charcoal group-hover:text-temple-kumkum transition-colors">
+                    Upcoming Events
                   </h3>
-                  <p className="font-devanagari text-xs text-temple-goldText font-semibold">
-                    उत्सव एवं विशेष पूजा कार्यक्रम
-                  </p>
                 </div>
-              </div>
-              {nextEvent && (
-                <div className="relative z-10 shrink-0">
-                  <EventDateChip eventDate={nextEvent.eventDate} />
-                </div>
-              )}
-            </div>
 
-            {nextEvent ? (
-              <div className="space-y-3 flex-1">
-                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-temple-kumkum">
-                  {categoryLabel}
-                </span>
-                <h4 className="font-serif text-lg font-bold text-temple-charcoal">
-                  {nextEvent.title}
-                </h4>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-temple-charcoal font-medium">
-                  <span>{formatDisplayDate(nextEvent.eventDate)}</span>
-                  {nextEvent.startTime && (
-                    <span className="text-temple-goldText">
-                      · {formatDisplayTime(nextEvent.startTime)}
-                    </span>
-                  )}
-                </div>
-                {nextEvent.description && (
-                  <p className="text-xs sm:text-sm text-temple-warmGrey leading-relaxed line-clamp-3">
-                    {nextEvent.description}
-                  </p>
+                <Link
+                  href="/schedule"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-temple-kumkum hover:underline shrink-0 focus:outline-none after:absolute after:inset-0"
+                >
+                  <span>Full schedule</span>
+                  <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
+                </Link>
+              </div>
+
+              {/* Event Content */}
+              <div className="pt-3">
+                {nextEvent ? (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-temple-kumkum">
+                        {categoryLabel}
+                      </span>
+                      <div className="relative z-10 shrink-0">
+                        <EventDateChip eventDate={nextEvent.eventDate} />
+                      </div>
+                    </div>
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-temple-charcoal leading-snug">
+                      {nextEvent.title}
+                    </h4>
+                    <div className="flex flex-wrap items-center gap-x-2 text-xs text-temple-charcoal font-medium">
+                      <span>{formatDisplayDate(nextEvent.eventDate)}</span>
+                      {nextEvent.startTime && (
+                        <span className="text-temple-goldText">
+                          · {formatDisplayTime(nextEvent.startTime)}
+                        </span>
+                      )}
+                    </div>
+                    {nextEvent.description && (
+                      <p className="text-xs text-temple-warmGrey leading-relaxed line-clamp-2 pt-0.5">
+                        {nextEvent.description}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="py-2">
+                    <p className="text-xs sm:text-sm text-temple-charcoal font-medium">
+                      Dates will be announced soon. Please check back for upcoming festival announcements.
+                    </p>
+                  </div>
                 )}
               </div>
-            ) : (
-              <div className="space-y-3 flex-1 flex flex-col justify-center py-2">
-                <p className="text-sm text-temple-charcoal font-medium">
-                  Dates will be announced soon. Please check back for upcoming festival announcements.
-                </p>
-                {templeTelHref && templeDisplayPhone && (
-                  <p className="text-xs text-temple-warmGrey">
-                    For upcoming festival and Sankashti timings:{" "}
-                    <a
-                      href={templeTelHref}
-                      className="relative z-10 font-bold text-temple-kumkum hover:underline inline-flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-temple-charcoal rounded"
-                    >
-                      <Phone className="w-3 h-3 inline-block" />
-                      <span>{templeDisplayPhone}</span>
-                    </a>
-                  </p>
-                )}
-              </div>
-            )}
-
-            <div className="pt-3 border-t border-stone-100 flex justify-end">
-              <Link
-                href="/schedule"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-temple-kumkum focus:outline-none after:absolute after:inset-0 rounded"
-              >
-                <span>View full schedule</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
-              </Link>
             </div>
           </article>
         </div>

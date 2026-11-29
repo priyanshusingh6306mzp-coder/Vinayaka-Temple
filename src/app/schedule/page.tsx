@@ -18,9 +18,9 @@ import { EventCategory } from "@prisma/client";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Temple Schedule & Upcoming Events | Shri Vinayaka Temple",
+  title: "Temple Schedule & Upcoming Events | Sri Vinayak Temple",
   description:
-    "View upcoming festivals, Sankashti Chaturthi dates, and special poojas at Shri Vinayaka Temple, Noida.",
+    "View upcoming festivals, Sankashti Chaturthi dates, and special poojas at Sri Vinayak Temple, Noida.",
 };
 
 const CATEGORY_CONFIG: Record<EventCategory, { label: string; badgeClass: string }> = {
@@ -79,7 +79,7 @@ export default async function SchedulePage() {
               Upcoming Events &amp; Schedule
             </h1>
             <p className="text-sm sm:text-base text-temple-warmGrey leading-relaxed">
-              Upcoming festivals, Sankashti Chaturthi dates, and special poojas at Shri Vinayaka Temple, Noida.
+              Upcoming festivals, Sankashti Chaturthi dates, and special poojas at Sri Vinayak Temple, Noida.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default async function SchedulePage() {
                         const catInfo = CATEGORY_CONFIG[event.category] || CATEGORY_CONFIG.OTHER;
                         const isSankashti = event.category === "SANKASHTI";
 
-                        const whatsappText = `${event.title} at Shri Vinayaka Temple, ${displayDate}${
+                        const whatsappText = `${event.title} at Sri Vinayak Temple, ${displayDate}${
                           displayTime ? ` at ${displayTime}` : ""
                         }. ${siteUrl}/schedule`;
                         const whatsappUrl = getWhatsAppShareUrl(whatsappText);

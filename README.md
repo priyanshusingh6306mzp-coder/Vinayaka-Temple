@@ -1,6 +1,6 @@
-# Shri Vinayaka Temple — Production Website & Priest Portal
+# Sri Vinayak Temple — Production Website & Priest Portal
 
-> A production-grade, zero-budget informational website and mobile-first administrative portal for **Shri Vinayaka Temple** (located inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309). Built with Next.js 15 App Router, TypeScript, Tailwind CSS, Prisma, Neon PostgreSQL, and Auth.js v5.
+> A production-grade, zero-budget informational website and mobile-first administrative portal for **Sri Vinayak Temple** (located inside the campus of JSS University, C-20/1, C Block, Phase 2, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309). Built with Next.js 15 App Router, TypeScript, Tailwind CSS, Prisma, Neon PostgreSQL, and Auth.js v5.
 
 ---
 

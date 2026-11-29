@@ -10,9 +10,9 @@ import { getUnattachedPhotos } from "@/lib/gallery";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Other Photographs | Shri Vinayaka Temple",
+  title: "Other Photographs | Sri Vinayak Temple",
   description:
-    "Photographs from Shri Vinayaka Temple, Noida, that are not part of a specific event.",
+    "Photographs from Sri Vinayak Temple, Noida, that are not part of a specific event.",
 };
 
 interface OtherGalleryPageProps {
@@ -78,7 +78,7 @@ export default async function OtherGalleryPage({ searchParams }: OtherGalleryPag
             </h1>
 
             <p className="text-base text-temple-warmGrey max-w-3xl leading-relaxed">
-              Photographs from Shri Vinayaka Temple, Noida, that are not part of a specific event.
+              Photographs from Sri Vinayak Temple, Noida, that are not part of a specific event.
             </p>
           </div>
 

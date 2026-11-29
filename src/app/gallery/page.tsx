@@ -12,9 +12,9 @@ import { formatDisplayDate } from "@/lib/date-utils";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Temple Gallery | Shri Vinayaka Temple",
+  title: "Temple Gallery | Sri Vinayak Temple",
   description:
-    "Photographs from Shri Vinayaka Temple.",
+    "Photographs from Sri Vinayak Temple.",
 };
 
 interface GalleryHubPageProps {
@@ -69,7 +69,7 @@ export default async function GalleryHubPage({ searchParams }: GalleryHubPagePro
               Temple Gallery
             </h1>
             <p className="text-sm sm:text-base text-temple-warmGrey leading-relaxed">
-              Photographs from Shri Vinayaka Temple.
+              Photographs from Sri Vinayak Temple.
             </p>
           </div>
 
@@ -149,7 +149,7 @@ export default async function GalleryHubPage({ searchParams }: GalleryHubPagePro
                       </h2>
 
                       <p className="text-xs text-temple-warmGrey line-clamp-2 leading-relaxed">
-                        Photographs from Shri Vinayaka Temple, Noida, that are not part of a specific event.
+                        Photographs from Sri Vinayak Temple, Noida, that are not part of a specific event.
                       </p>
                     </div>
                   </article>

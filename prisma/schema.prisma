@@ -1,4 +1,4 @@
-// Shri Vinayaka Temple - Database Schema
+// Sri Vinayak Temple - Database Schema
 // Optimized for PostgreSQL on Neon (Serverless Free Tier)
 
 generator client {

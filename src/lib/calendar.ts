@@ -85,7 +85,7 @@ export function generateIcsContent(
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Shri Vinayaka Temple//Event Calendar//EN",
+    "PRODID:-//Sri Vinayak Temple//Event Calendar//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

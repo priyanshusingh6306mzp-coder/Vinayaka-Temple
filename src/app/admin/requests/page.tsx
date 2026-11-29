@@ -7,7 +7,7 @@ import { AdminNav } from "@/components/admin/AdminNav";
 import { RequestsManager, SerializedPoojaRequest } from "@/components/admin/RequestsManager";
 
 export const metadata = {
-  title: "Pooja Requests Manager | Shri Vinayaka Temple",
+  title: "Pooja Requests Manager | Sri Vinayak Temple",
 };
 
 export default async function AdminRequestsPage() {

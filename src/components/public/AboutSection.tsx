@@ -46,7 +46,7 @@ export function AboutSection() {
             Temple Architecture
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-temple-charcoal">
-            About Shri Vinayaka Temple
+            About Sri Vinayak Temple
           </h2>
           <SectionDivider />
           <p className="font-devanagari text-base text-temple-kumkum font-medium">
@@ -59,7 +59,7 @@ export function AboutSection() {
           <div className="lg:col-span-5 relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-[#B8893B]/25 bg-white/70">
             <Image
               src="/images/ganesha.jpg"
-              alt="Black stone Ganesha idol at Shri Vinayaka Temple Noida"
+              alt="Black stone Ganesha idol at Sri Vinayak Temple Noida"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-contain p-2"

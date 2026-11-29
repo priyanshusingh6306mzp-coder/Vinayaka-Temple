@@ -25,16 +25,16 @@ export async function generateMetadata({
   const album = await getAlbum(id);
   if (!album) {
     return {
-      title: "Album Not Found | Shri Vinayaka Temple",
+      title: "Album Not Found | Sri Vinayak Temple",
     };
   }
 
   const dateStr = formatDisplayDate(album.eventDate);
   return {
-    title: `${album.title} (${dateStr}) | Shri Vinayaka Temple`,
+    title: `${album.title} (${dateStr}) | Sri Vinayak Temple`,
     description:
       album.description ||
-      `Photographs from ${album.title} on ${dateStr} at Shri Vinayaka Temple, Noida.`,
+      `Photographs from ${album.title} on ${dateStr} at Sri Vinayak Temple, Noida.`,
   };
 }
 

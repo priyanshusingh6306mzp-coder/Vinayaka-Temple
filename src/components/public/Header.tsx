@@ -22,15 +22,21 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-[#16130F]/10 bg-temple-ivory/95 backdrop-blur-md transition-all">
       <div className="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between">
         {/* Brand Logo & Name */}
-        <Link href="/" className="flex items-center gap-2.5 xl:gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 rounded-lg p-1 shrink-0">
-          <span className="text-2xl sm:text-3xl text-temple-goldText font-serif select-none transition-transform group-hover:scale-105 shrink-0" aria-hidden="true">
+        <Link
+          href="/"
+          className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 rounded-md shrink-0"
+        >
+          <span
+            className="text-2xl sm:text-3xl text-temple-goldText font-serif select-none transition-transform group-hover:scale-105 shrink-0 leading-none"
+            aria-hidden="true"
+          >
             ॐ
           </span>
           <div className="shrink-0">
-            <span className="font-serif text-base sm:text-lg xl:text-2xl font-bold tracking-wide text-temple-charcoal leading-none block whitespace-nowrap">
+            <span className="font-serif text-base sm:text-lg xl:text-xl font-bold tracking-wide text-temple-charcoal leading-tight block whitespace-nowrap">
               {SITE_CONFIG.name}
             </span>
-            <span className="text-xs text-temple-goldText font-devanagari font-semibold block mt-0.5 whitespace-nowrap">
+            <span className="text-[11px] sm:text-xs text-temple-goldText font-devanagari font-semibold block leading-tight mt-0.5 whitespace-nowrap">
               {SITE_CONFIG.nameHindi}
             </span>
           </div>

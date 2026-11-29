@@ -5,11 +5,11 @@
  * 1. Raw device filenames, screenshot titles, camera timestamps, or URLs are NEVER
  *    presented to devotees.
  * 2. If a title looks like a filename/URL, fallback cleanly to event title,
- *    and ultimately to "Photograph from Shri Vinayaka Temple".
+ *    and ultimately to "Photograph from Sri Vinayak Temple".
  * 3. Cloudinary URLs are optimized with f_auto, q_auto, and appropriate bounding widths.
  */
 
-export const FALLBACK_PHOTO_ALT = "Photograph from Shri Vinayaka Temple";
+export const FALLBACK_PHOTO_ALT = "Photograph from Sri Vinayak Temple";
 
 /**
  * Checks whether a given string resembles a raw camera filename, screenshot,
