@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useCallback } from "react";
 import { X } from "lucide-react";
+import { petalShower as triggerPetalShower } from "@/lib/flowers";
 
 export interface ModalProps {
   isOpen: boolean;
@@ -14,6 +15,7 @@ export interface ModalProps {
   variant?: "centered" | "bottom-sheet";
   triggerRef?: React.RefObject<HTMLElement | null>;
   showCloseButton?: boolean;
+  petalShower?: boolean;
 }
 
 export function Modal({
@@ -27,10 +29,13 @@ export function Modal({
   variant = "centered",
   triggerRef,
   showCloseButton = true,
+  petalShower = false,
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
+  const triggerRefLatest = useRef(triggerRef);
+  triggerRefLatest.current = triggerRef;
 
   const handleClose = useCallback(() => {
     onClose();
@@ -41,7 +46,7 @@ export function Modal({
     if (!isOpen) return;
 
     // Save previous active element for focus restoration
-    previousActiveElementRef.current = (triggerRef?.current || document.activeElement) as HTMLElement | null;
+    previousActiveElementRef.current = (triggerRefLatest.current?.current || document.activeElement) as HTMLElement | null;
 
     // Lock body scroll
     const originalOverflow = document.body.style.overflow;
@@ -105,7 +110,20 @@ export function Modal({
         previousActiveElementRef.current.focus();
       }
     };
-  }, [isOpen, handleClose, triggerRef]);
+  }, [isOpen, handleClose]);
+
+  // Short celebratory petal shower behind modal content when enabled
+  useEffect(() => {
+    if (!isOpen || !petalShower || !modalRef.current) return;
+
+    return triggerPetalShower(modalRef.current, {
+      types: ["marigold", "rose"],
+      durationMs: 1500,
+      mobileCount: 12,
+      desktopCount: 24,
+      behindContent: true,
+    });
+  }, [isOpen, petalShower]);
 
   if (!isOpen) return null;
 
@@ -136,7 +154,7 @@ export function Modal({
       >
         {/* Render structured header if title exists */}
         {title ? (
-          <div className="p-5 pb-3 sm:p-6 sm:pb-4 flex items-start justify-between gap-3 border-b border-stone-200/60 bg-white/80">
+          <div className="relative z-10 p-5 pb-3 sm:p-6 sm:pb-4 flex items-start justify-between gap-3 border-b border-stone-200/60 bg-white/80">
             <div className="min-w-0">
               <h3
                 id={titleId}

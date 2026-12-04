@@ -7,6 +7,7 @@ import { formatDisplayDate, formatDisplayTime } from "@/lib/date-utils";
 import { EVENT_CATEGORY_LABELS, EventCategoryType } from "@/schemas/events";
 import { LiveDarshanTimingsCard } from "@/components/public/LiveDarshanTimingsCard";
 import { EventDateChip } from "@/components/public/EventDateChip";
+import { BloomFlower } from "@/components/public/BloomFlower";
 import type { FormattedDarshanTimings } from "@/lib/darshan-timings";
 
 interface NextEventProp {
@@ -33,13 +34,11 @@ export function TimingsAmenitiesSection({
     <section id="timings" className="py-6 sm:py-10 bg-temple-ivory text-temple-charcoal">
       <div className="max-w-5xl mx-auto px-4 space-y-6 sm:space-y-8">
         
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-temple-charcoal">
             Timings &amp; Schedule
           </h2>
-          <div className="hidden sm:block mt-2">
-            <SectionDivider />
-          </div>
+          <SectionDivider flower="marigold" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
@@ -99,8 +98,9 @@ export function TimingsAmenitiesSection({
                     )}
                   </div>
                 ) : (
-                  <div className="py-2">
-                    <p className="text-xs sm:text-sm text-temple-charcoal font-medium">
+                  <div className="py-2 flex items-center gap-3">
+                    <BloomFlower type="lotus" size={56} threshold={0.4} />
+                    <p className="text-xs sm:text-sm text-temple-charcoal font-medium leading-relaxed">
                       Dates will be announced soon. Please check back for upcoming festival announcements.
                     </p>
                   </div>
@@ -123,7 +123,7 @@ export function LocationMapSection() {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-temple-charcoal">
             Location
           </h2>
-          <SectionDivider />
+          <SectionDivider flower="marigold" />
         </div>
 
         {/* 1. Changed "items-start" to "items-stretch" so both columns match heights */}

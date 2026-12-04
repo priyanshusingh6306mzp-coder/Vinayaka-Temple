@@ -32,7 +32,7 @@ export function GallerySection({ initialPhotos = [] }: GallerySectionProps) {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-temple-charcoal">
             Temple Gallery
           </h2>
-          <SectionDivider />
+          <SectionDivider flower="marigold" />
           <p className="font-devanagari text-base text-temple-kumkum font-medium">
             छायाचित्र एवं मंदिर दर्शन
           </p>

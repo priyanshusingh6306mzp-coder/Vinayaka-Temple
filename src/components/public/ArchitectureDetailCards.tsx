@@ -108,9 +108,10 @@ export function ArchitectureDetailCards() {
         variant="bottom-sheet"
         maxWidthClass="sm:max-w-md"
         triggerRef={activeItem ? { current: cardTriggerRefs.current[activeItem.id] } : undefined}
+        petalShower
       >
         {activeItem && (
-          <div className="p-5 sm:p-6 overflow-y-auto space-y-4 font-sans text-temple-charcoal text-sm leading-relaxed pb-safe">
+          <div className="relative z-10 p-5 sm:p-6 overflow-y-auto space-y-4 font-sans text-temple-charcoal text-sm leading-relaxed pb-safe">
             <ul className="space-y-3.5">
               {activeItem.points.map((point, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">

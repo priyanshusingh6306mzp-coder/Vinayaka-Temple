@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SITE_CONFIG } from "@/content/site";
 import { DarshanStatusBadge } from "./DarshanStatusBadge";
 import { TodayEventCard, TodayEventItem } from "./TodayEventCard";
+import { PetalDriftLayer } from "./PetalDriftLayer";
 import type { FormattedDarshanTimings } from "@/lib/darshan-timings";
 
 interface HeroSectionProps {
@@ -13,9 +14,22 @@ interface HeroSectionProps {
 export function HeroSection({ timings, todayEvents = [], serverDateStr }: HeroSectionProps) {
   return (
     <section id="hero" className="relative w-full bg-temple-ivory text-temple-charcoal flex flex-col items-center justify-center py-4 sm:py-6 lg:py-8 px-4 lg:px-12 overflow-hidden">
+      {/* Very faint ambient marigold & rose petals in the margins behind hero text and photo */}
+      <PetalDriftLayer
+        types={["marigold", "rose"]}
+        mobileCount={6}
+        desktopCount={12}
+        speedMultiplier={0.55}
+        minAlpha={0.25}
+        maxAlpha={0.4}
+        petalSize={6}
+        marginBias
+        className="z-0"
+      />
+
       {/* Single subtle traditional South Indian Chola toran motif along top edge (watermark gold #B8893B, opacity 20%, purely visual, desktop-only) */}
       <div
-        className="absolute top-0 inset-x-0 hidden lg:block pointer-events-none overflow-hidden h-9 opacity-20 text-[#B8893B]"
+        className="absolute top-0 inset-x-0 z-10 hidden lg:block pointer-events-none overflow-hidden h-9 opacity-20 text-[#B8893B]"
         aria-hidden="true"
       >
         <svg
@@ -67,7 +81,7 @@ export function HeroSection({ timings, todayEvents = [], serverDateStr }: HeroSe
         </svg>
       </div>
 
-      <div className="w-full max-w-3xl lg:max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_auto_auto_auto_1fr] gap-2.5 sm:gap-3.5 lg:gap-x-12 lg:gap-y-3.5 items-center text-center lg:text-left">
+      <div className="relative z-10 w-full max-w-3xl lg:max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_auto_auto_auto_1fr] gap-2.5 sm:gap-3.5 lg:gap-x-12 lg:gap-y-3.5 items-center text-center lg:text-left">
         {/* 1. H1 Heading (DOM 1st: mobile row 1, desktop col 1 row 2) */}
         <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-temple-charcoal leading-tight lg:col-start-1 lg:row-start-2 lg:text-left m-0">
           {SITE_CONFIG.name}

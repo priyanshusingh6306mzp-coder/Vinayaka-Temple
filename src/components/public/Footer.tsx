@@ -3,20 +3,34 @@ import { Phone, MapPin, Lock, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site";
 import { templeDisplayPhone, templeTelHref, templeWhatsAppLink } from "@/lib/phone";
 import { AboutDeveloperTrigger } from "@/components/public/AboutDeveloperTrigger";
+import { BloomFlower } from "@/components/public/BloomFlower";
+import { PetalDriftLayer } from "@/components/public/PetalDriftLayer";
 
 export function Footer() {
   return (
     <footer className="bg-temple-ivory text-temple-charcoal border-t border-[#16130F]/10 pt-14 pb-24 sm:pb-16 px-4">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Mantra Header Strip */}
-        <div className="text-center space-y-2 border-b border-[#16130F]/10 pb-8">
-          <span className="text-2xl text-temple-goldText font-serif select-none" aria-hidden="true">ॐ</span>
-          <p className="font-devanagari text-lg sm:text-xl text-temple-charcoal font-medium tracking-wide">
-            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
-          </p>
-          <p className="text-xs text-temple-warmGrey italic max-w-xl mx-auto">
-            O Lord with the curved trunk and immense aura like a million suns, remove all obstacles from all our undertakings forever.
-          </p>
+        <div className="relative overflow-hidden text-center border-b border-[#16130F]/10 pb-8 pt-2">
+          <PetalDriftLayer
+            types={["marigold", "rose"]}
+            mobileCount={8}
+            desktopCount={16}
+            speedMultiplier={0.65}
+            minAlpha={0.35}
+            maxAlpha={0.5}
+            petalSize={7}
+          />
+          <div className="relative z-10 space-y-2">
+            <BloomFlower type="lotus" size={48} threshold={0.4} sway={true} className="mx-auto" />
+            <span className="block text-2xl text-temple-goldText font-serif select-none" aria-hidden="true">ॐ</span>
+            <p className="font-devanagari text-lg sm:text-xl text-temple-charcoal font-medium tracking-wide">
+              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+            </p>
+            <p className="text-xs text-temple-warmGrey italic max-w-xl mx-auto">
+              O Lord with the curved trunk and immense aura like a million suns, remove all obstacles from all our undertakings forever.
+            </p>
+          </div>
         </div>
 
         {/* 2-Column Footer Grid */}

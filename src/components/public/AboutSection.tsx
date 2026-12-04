@@ -49,7 +49,7 @@ export function AboutSection() {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-temple-charcoal">
             About Sri Vinayaka Temple
           </h2>
-          <SectionDivider />
+          <SectionDivider flower="marigold" />
           <p className="font-devanagari text-base text-temple-kumkum font-medium">
             {SITE_CONFIG.nameHindi}
           </p>
