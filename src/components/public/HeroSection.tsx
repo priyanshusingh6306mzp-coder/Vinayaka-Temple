@@ -14,15 +14,15 @@ interface HeroSectionProps {
 export function HeroSection({ timings, todayEvents = [], serverDateStr }: HeroSectionProps) {
   return (
     <section id="hero" className="relative w-full bg-temple-ivory text-temple-charcoal flex flex-col items-center justify-center py-4 sm:py-6 lg:py-8 px-4 lg:px-12 overflow-hidden">
-      {/* Very faint ambient marigold & rose petals in the margins behind hero text and photo */}
+      {/* Ambient marigold & rose petals in the side margins behind hero text and photo */}
       <PetalDriftLayer
         types={["marigold", "rose"]}
-        mobileCount={6}
-        desktopCount={12}
+        mobileCount={12}
+        desktopCount={22}
         speedMultiplier={0.55}
-        minAlpha={0.25}
-        maxAlpha={0.4}
-        petalSize={6}
+        minAlpha={0.4}
+        maxAlpha={0.6}
+        petalSize={7}
         marginBias
         className="z-0"
       />

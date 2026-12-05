@@ -7,7 +7,10 @@ interface BloomFlowerProps {
   type?: FlowerType;
   size?: number;
   threshold?: number;
+  rootMargin?: string;
   sway?: boolean;
+  replay?: boolean;
+  delayMs?: number;
   durationMs?: number;
   className?: string;
 }
@@ -16,7 +19,10 @@ export function BloomFlower({
   type = "lotus",
   size = 44,
   threshold = 0.4,
+  rootMargin,
   sway = true,
+  replay = false,
+  delayMs = 0,
   durationMs,
   className = "",
 }: BloomFlowerProps) {
@@ -29,10 +35,13 @@ export function BloomFlower({
     return bloomFlower(canvas, type, {
       size,
       threshold,
+      rootMargin,
       sway,
+      replay,
+      delayMs,
       durationMs,
     });
-  }, [type, size, threshold, sway, durationMs]);
+  }, [type, size, threshold, rootMargin, sway, replay, delayMs, durationMs]);
 
   return (
     <canvas

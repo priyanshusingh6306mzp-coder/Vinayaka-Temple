@@ -27,7 +27,15 @@ export function SectionDivider({
     >
       <span className="flex-1 h-px bg-gradient-to-r from-transparent via-[#B8893B]/40 to-[#B8893B]/80" />
       {flower ? (
-        <BloomFlower type={flower} size={24} threshold={0.4} sway={false} />
+        <BloomFlower
+          type={flower}
+          size={24}
+          threshold={0.4}
+          sway={false}
+          replay={true}
+          rootMargin="-15% 0px -25% 0px"
+          delayMs={150}
+        />
       ) : (
         <svg
           className="w-3.5 h-3.5 text-[#B8893B] shrink-0"

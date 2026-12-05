@@ -87,8 +87,14 @@ export interface BloomFlowerOptions {
   size?: number;
   /** IntersectionObserver threshold (0–1). Defaults to 0.4. */
   threshold?: number;
+  /** Optional IntersectionObserver rootMargin (e.g. "-15% 0px -25% 0px"). */
+  rootMargin?: string;
   /** Whether to continue a gentle idle sway after blooming. Defaults to true. */
   sway?: boolean;
+  /** Whether to reset when leaving the zone and replay on re-entry. Defaults to false. */
+  replay?: boolean;
+  /** Delay in ms after entering the trigger zone before blooming starts. Defaults to 0. */
+  delayMs?: number;
   /** Bloom duration in ms. Defaults to FLOWER_CONFIG.bloom.durationMs. */
   durationMs?: number;
 }
@@ -475,8 +481,12 @@ export function bloomFlower(
 
   const size = options.size ?? FLOWER_CONFIG.bloom.defaultSize;
   const threshold = options.threshold ?? FLOWER_CONFIG.bloom.threshold;
+  const rootMargin = options.rootMargin;
   const enableSway = options.sway !== false;
+  const replay = options.replay === true;
+  const delayMs = Math.max(0, options.delayMs ?? 0);
   const durationMs = options.durationMs ?? FLOWER_CONFIG.bloom.durationMs;
+  const debounceMs = replay ? 100 : 0;
 
   const { canvas, created } = resolveCanvas(canvasOrEl, size, size);
   const ctx = configureCanvasSize(canvas, size, size);
@@ -486,6 +496,8 @@ export function bloomFlower(
   }
 
   let rafId: number | null = null;
+  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+  let delayTimer: ReturnType<typeof setTimeout> | null = null;
   let isIntersecting = false;
   let hasStartedBloom = false;
   let bloomComplete = false;
@@ -494,12 +506,28 @@ export function bloomFlower(
   let lastFrameTime: number | null = null;
   let destroyed = false;
 
+  const clearTimers = () => {
+    if (debounceTimer !== null) {
+      clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
+    if (delayTimer !== null) {
+      clearTimeout(delayTimer);
+      delayTimer = null;
+    }
+  };
+
   const stopLoop = () => {
     if (rafId !== null) {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
     lastFrameTime = null;
+  };
+
+  const clearCanvas = () => {
+    const context = configureCanvasSize(canvas, size, size);
+    context?.clearRect(0, 0, size, size);
   };
 
   const renderStaticFull = () => {
@@ -558,6 +586,7 @@ export function bloomFlower(
 
   const ensureLoop = () => {
     if (prefersReducedMotion()) {
+      clearTimers();
       stopLoop();
       renderStaticFull();
       return;
@@ -570,17 +599,110 @@ export function bloomFlower(
     }
   };
 
+  const resetToClosed = () => {
+    if (delayTimer !== null) {
+      clearTimeout(delayTimer);
+      delayTimer = null;
+    }
+    stopLoop();
+    hasStartedBloom = false;
+    bloomComplete = false;
+    bloomElapsed = 0;
+    swayPhase = 0;
+    clearCanvas();
+  };
+
+  const startBloom = () => {
+    if (destroyed || prefersReducedMotion() || !isIntersecting) return;
+
+    if (replay) {
+      // Restart cleanly with no double animation loops
+      stopLoop();
+      if (delayTimer !== null) {
+        clearTimeout(delayTimer);
+        delayTimer = null;
+      }
+      hasStartedBloom = false;
+      bloomComplete = false;
+      bloomElapsed = 0;
+      swayPhase = 0;
+      clearCanvas();
+
+      const begin = () => {
+        delayTimer = null;
+        if (destroyed || prefersReducedMotion() || !isIntersecting) return;
+        hasStartedBloom = true;
+        ensureLoop();
+      };
+
+      if (delayMs > 0) {
+        delayTimer = setTimeout(begin, delayMs);
+      } else {
+        begin();
+      }
+      return;
+    }
+
+    if (!hasStartedBloom) {
+      if (delayMs > 0) {
+        if (delayTimer === null) {
+          delayTimer = setTimeout(() => {
+            delayTimer = null;
+            if (destroyed || prefersReducedMotion() || !isIntersecting) return;
+            hasStartedBloom = true;
+            ensureLoop();
+          }, delayMs);
+        }
+      } else {
+        hasStartedBloom = true;
+        ensureLoop();
+      }
+    } else {
+      ensureLoop();
+    }
+  };
+
+  const applyIntersection = (nextIntersecting: boolean) => {
+    if (prefersReducedMotion()) {
+      hasStartedBloom = true;
+      bloomComplete = true;
+      renderStaticFull();
+      return;
+    }
+
+    if (replay) {
+      if (nextIntersecting === isIntersecting) return;
+      isIntersecting = nextIntersecting;
+      if (nextIntersecting) {
+        startBloom();
+      } else {
+        resetToClosed();
+      }
+      return;
+    }
+
+    isIntersecting = nextIntersecting;
+    if (nextIntersecting) {
+      startBloom();
+    } else {
+      ensureLoop();
+    }
+  };
+
   const motionQuery =
     typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   const handleMotionChange = () => {
     if (prefersReducedMotion()) {
+      clearTimers();
       hasStartedBloom = true;
       bloomComplete = true;
       renderStaticFull();
       stopLoop();
-    } else {
-      ensureLoop();
+    } else if (isIntersecting) {
+      startBloom();
+    } else if (replay) {
+      resetToClosed();
     }
   };
 
@@ -590,23 +712,27 @@ export function bloomFlower(
 
   let observer: IntersectionObserver | null = null;
   if (typeof IntersectionObserver !== "undefined") {
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          isIntersecting = entry.isIntersecting;
-          if (entry.isIntersecting && !hasStartedBloom) {
-            hasStartedBloom = true;
+    const observerInit: IntersectionObserverInit = rootMargin ? { threshold, rootMargin } : { threshold };
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const intersectingNow = entry.isIntersecting;
+        if (debounceMs > 0) {
+          if (debounceTimer !== null) {
+            clearTimeout(debounceTimer);
           }
-          ensureLoop();
+          debounceTimer = setTimeout(() => {
+            debounceTimer = null;
+            if (!destroyed) applyIntersection(intersectingNow);
+          }, debounceMs);
+        } else {
+          applyIntersection(intersectingNow);
         }
-      },
-      { threshold }
-    );
+      }
+    }, observerInit);
     observer.observe(canvas);
   } else {
     isIntersecting = true;
-    hasStartedBloom = true;
-    ensureLoop();
+    startBloom();
   }
 
   if (prefersReducedMotion()) {
@@ -620,6 +746,7 @@ export function bloomFlower(
 
   return () => {
     destroyed = true;
+    clearTimers();
     stopLoop();
     observer?.disconnect();
     document.removeEventListener("visibilitychange", handleVisibilityChange);
